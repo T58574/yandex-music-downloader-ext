@@ -34,7 +34,7 @@ Unofficial Firefox extension for downloading tracks, albums, playlists, and arti
 python3 scripts/pack.py
 ```
 
-Outputs `dist/yndxmusic-dw-<version>.xpi` ready for upload to [addons.mozilla.org](https://addons.mozilla.org/developers/). See [AMO_LISTING.md](AMO_LISTING.md) for store copy, permission justifications, and reviewer notes.
+Outputs `dist/yandex-music-downloader-ext-<version>.xpi` ready for upload to [addons.mozilla.org](https://addons.mozilla.org/developers/). See [AMO_LISTING.md](AMO_LISTING.md) for store copy, permission justifications, and reviewer notes.
 
 ## Third-party code
 

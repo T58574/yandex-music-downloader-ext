@@ -10,8 +10,8 @@ Ready-to-paste copy and review notes for submitting **Yandex Music Downloader** 
 - **Summary** (EN): `Unofficial extension for downloading Yandex Music tracks with a queue, local history, and metadata tagging.`
 - **Category**: `Music & Video` (or `Download Management`)
 - **License**: `MIT`
-- **Homepage / Support URL**: `https://github.com/T58574/yndxmusic-dw`
-- **Privacy Policy**: Link to `https://github.com/T58574/yndxmusic-dw/blob/main/PRIVACY.md`
+- **Homepage / Support URL**: `https://github.com/T58574/yandex-music-downloader-ext`
+- **Privacy Policy**: Link to `https://github.com/T58574/yandex-music-downloader-ext/blob/main/PRIVACY.md`
 - **Data collection**: `None` (declared via `browser_specific_settings.gecko.data_collection_permissions.required = ["none"]`).
 
 ## Notes for AMO reviewer
@@ -33,10 +33,10 @@ Paste this into the "Notes to Reviewer" field during upload:
 
 ## Pre-upload steps
 
-1. Run `python3 scripts/pack.py` to build `dist/yndxmusic-dw-1.0.0.xpi`.
+1. Run `python3 scripts/pack.py` to build `dist/yandex-music-downloader-ext-1.0.0.xpi`.
 2. (Recommended) Run Mozilla's official linter if Node/npm is available:
    ```bash
-   npx --yes addons-linter dist/yndxmusic-dw-1.0.0.xpi
+   npx --yes addons-linter dist/yandex-music-downloader-ext-1.0.0.xpi
    ```
-3. Upload `dist/yndxmusic-dw-1.0.0.xpi` to AMO and attach `README.md` screenshots of the player button, queue drawer, and options page.
+3. Upload `dist/yandex-music-downloader-ext-1.0.0.xpi` to AMO and attach `README.md` screenshots of the player button, queue drawer, and options page.
 4. Keep an eye on AMO policy feedback regarding trademark usage (`Yandex`) and media downloading rights; be prepared to rename to a generic title (e.g., `YMD Audio Downloader`) if a reviewer requests it.

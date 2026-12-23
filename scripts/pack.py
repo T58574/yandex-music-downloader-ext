@@ -17,7 +17,7 @@ def build() -> Path:
     manifest = json.loads((EXT_DIR / "manifest.json").read_text(encoding="utf-8"))
     version = manifest["version"]
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = DIST_DIR / f"yndxmusic-dw-{version}.xpi"
+    out_path = DIST_DIR / f"yandex-music-downloader-ext-{version}.xpi"
 
     if out_path.exists():
         out_path.unlink()

@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Yandex Music Downloader (`yndxmusic-dw`) does **not** collect, transmit, sell, or share any personal data, telemetry, analytics, or browsing history with any developer-controlled or third-party server.
+Yandex Music Downloader (`yandex-music-downloader-ext`) does **not** collect, transmit, sell, or share any personal data, telemetry, analytics, or browsing history with any developer-controlled or third-party server.
 
 ## Data stored locally
 
@@ -15,4 +15,4 @@ The extension only contacts Yandex Music domains that you already use while sign
 
 ## Contact
 
-For questions or removal requests, open an issue in the project repository: https://github.com/T58574/yndxmusic-dw/issues
+For questions or removal requests, open an issue in the project repository: https://github.com/T58574/yandex-music-downloader-ext/issues

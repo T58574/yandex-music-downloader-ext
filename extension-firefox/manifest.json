@@ -4,7 +4,7 @@
   "short_name": "YMD",
   "version": "1.0.0",
   "description": "Неофициальное расширение для скачивания треков из Яндекс.Музыки с очередью загрузок, историей и тегами.",
-  "homepage_url": "https://github.com/T58574/yndxmusic-dw",
+  "homepage_url": "https://github.com/T58574/yandex-music-downloader-ext",
   "permissions": [
     "storage",
     "downloads",

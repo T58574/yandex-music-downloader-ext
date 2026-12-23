@@ -61,7 +61,7 @@
   "web_accessible_resources": ["src/page-script.js"],
   "browser_specific_settings": {
     "gecko": {
-      "id": "yndxmusic-dw@t58574.github.io",
+      "id": "yandex-music-downloader-ext@t58574.github.io",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]

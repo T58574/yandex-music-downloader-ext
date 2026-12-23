@@ -1,0 +1,716 @@
+/* YMD — Matte obsidian + signal yellow system (adapted from open-ui shots/0302 & snippets/106) */
+
+:root {
+  --ymd-bg: #141413;
+  --ymd-surface: #1b1b19;
+  --ymd-elevated: #242421;
+  --ymd-border: rgba(255, 255, 255, 0.1);
+  --ymd-text: #f4f3ef;
+  --ymd-text-dim: #9c9b94;
+  --ymd-accent: #ffdb00;
+  --ymd-accent-hover: #ffe53b;
+  --ymd-accent-press: #e5c400;
+  --ymd-ok: #30a46c;
+  --ymd-danger: #e5484d;
+  --ymd-shadow: 0 18px 40px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.32);
+  /* Asymmetric settle curves matching open-ui snippets/106 (response 0.36s open / 0.29s close, damping 0.92) */
+  --ymd-ease-open: cubic-bezier(0.22, 1, 0.36, 1);
+  --ymd-ease-close: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* --- Track / Player / Modal download buttons (shots/0302 single circular anchor) --- */
+
+.__ymd_download,
+.__ymd_export {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  outline: none;
+  cursor: pointer;
+  color: #111110;
+  background-color: var(--ymd-accent);
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 160ms var(--ymd-ease-open);
+}
+
+/* Expand touch hit target without shifting row layout */
+.__ymd_download::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+
+.__ymd_download:hover,
+.__ymd_export:hover {
+  background-color: var(--ymd-accent-hover);
+  transform: scale(1.05);
+}
+
+.__ymd_download:active,
+.__ymd_export:active {
+  background-color: var(--ymd-accent-press);
+  transform: scale(0.94);
+}
+
+.__ymd_download:focus-visible,
+.__ymd_export:focus-visible,
+.ymd-queue-pill:focus-visible,
+.ymd-qbtn:focus-visible,
+.ymd-qitem-btn:focus-visible {
+  outline: 2px solid var(--ymd-accent);
+  outline-offset: 2px;
+}
+
+.__ymd_download svg,
+.__ymd_export svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+.__ymd_download._queued {
+  background-color: var(--ymd-elevated);
+  color: var(--ymd-accent);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 219, 0, 0.45);
+}
+
+.__ymd_download._active {
+  background-color: var(--ymd-elevated);
+  color: var(--ymd-accent);
+  box-shadow: inset 0 0 0 1px var(--ymd-border);
+}
+
+.__ymd_download._done {
+  background-color: var(--ymd-ok);
+  color: #0b1610;
+  animation: ymd-pop 280ms var(--ymd-ease-open);
+}
+
+.__ymd_download._error {
+  background-color: var(--ymd-danger);
+  color: #fff;
+  animation: ymd-pop 240ms var(--ymd-ease-open);
+}
+
+/* Persistent "already downloaded" corner check badge (history feature) */
+.__ymd_download._downloaded::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--ymd-ok);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%230b1610' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2 5 8.6 9.5 3.6'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 9px 9px;
+  box-shadow: 0 0 0 2px #141413;
+  pointer-events: none;
+}
+
+@keyframes ymd-pop {
+  0% {
+    transform: scale(0.84);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+div[class*="controls"] .__ymd_download,
+div[class*="mainControls"] .__ymd_download,
+div[class*="PageHeaderBase_controls"] .__ymd_download,
+.__ymd_export {
+  width: 40px;
+  height: 40px;
+}
+
+div[class*="controls"] .__ymd_download svg,
+div[class*="mainControls"] .__ymd_download svg,
+div[class*="PageHeaderBase_controls"] .__ymd_download svg,
+.__ymd_export svg {
+  width: 19px;
+  height: 19px;
+}
+
+.__ymd_download_player {
+  z-index: 999;
+  width: 40px;
+  height: 40px;
+}
+
+.__ymd_download_player svg {
+  width: 19px;
+  height: 19px;
+}
+
+.__ymd_download_vibe {
+  z-index: 999;
+  width: 48px;
+  height: 48px;
+}
+
+.__ymd_download_vibe svg {
+  width: 22px;
+  height: 22px;
+}
+
+.__ymd_download_vibe::after {
+  inset: 0;
+}
+
+.__ymd_artist_download_all {
+  width: 40px;
+  height: 40px;
+}
+
+.__ymd_artist_download_all svg {
+  width: 19px;
+  height: 19px;
+}
+
+.__ymd_download_modal {
+  margin-left: 8px;
+}
+
+.__ymd_download._downloading {
+  width: auto !important;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 14px !important;
+  gap: 8px;
+  border-radius: 999px !important;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #111110;
+  background-color: var(--ymd-accent);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+}
+
+.__ymd_download._downloading:hover {
+  transform: none;
+}
+
+.__ymd_download._downloading span {
+  white-space: nowrap;
+}
+
+.__ymd_download._danger {
+  background-color: var(--ymd-danger) !important;
+  color: #fff !important;
+}
+
+.__ymd_download._downloading svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.__ymd_export:disabled,
+.__ymd_export._loading {
+  opacity: 0.78;
+  cursor: default;
+}
+
+/* Progress ring & spin */
+
+@keyframes ymd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin,
+.ymd-ring.is-spinning {
+  animation: ymd-spin 0.9s linear infinite;
+}
+
+.__ymd_download svg.ymd-ring circle,
+.__ymd_download._downloading svg circle {
+  transform-origin: 50% 50%;
+  transform: rotate(-90deg);
+}
+
+.__ymd_download svg.ymd-ring .ymd-progress,
+.__ymd_download._downloading svg .ymd-progress {
+  transition: stroke-dasharray 140ms ease;
+}
+
+/* --- Floating Queue Dock & Drawer (open-ui snippets/106 morph anchored bottom-right) --- */
+
+.ymd-queue-dock,
+.ymd-queue-dock *,
+.ymd-queue-dock *::before,
+.ymd-queue-dock *::after {
+  box-sizing: border-box;
+}
+
+.ymd-queue-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 92px;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ymd-text);
+  pointer-events: none;
+}
+
+.ymd-queue-dock[hidden] {
+  display: none !important;
+}
+
+.ymd-queue-pill {
+  position: relative;
+  overflow: hidden;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-end;
+  max-width: calc(100vw - 24px);
+  height: 38px;
+  padding: 0 18px 2px;
+  border: 1px solid var(--ymd-border);
+  border-radius: 999px;
+  background-color: var(--ymd-bg);
+  color: var(--ymd-text);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--ymd-shadow);
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 160ms var(--ymd-ease-open);
+}
+
+.ymd-queue-pill:hover {
+  background-color: var(--ymd-elevated);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ymd-queue-pill:active {
+  transform: scale(0.97);
+}
+
+.ymd-queue-pill-dot {
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background-color: var(--ymd-text-dim);
+  flex-shrink: 0;
+}
+
+.ymd-queue-pill-dot.is-active {
+  background-color: var(--ymd-accent);
+}
+
+.ymd-queue-pill-dot.is-paused {
+  background-color: #f59e0b;
+}
+
+.ymd-queue-pill-dot.is-done {
+  background-color: var(--ymd-ok);
+}
+
+.ymd-queue-pill-dot.is-error {
+  background-color: var(--ymd-danger);
+}
+
+.ymd-queue-pill-label {
+  white-space: nowrap;
+}
+
+.ymd-queue-pill-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ymd-queue-pill-bar > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background-color: var(--ymd-accent);
+  transition: width 200ms var(--ymd-ease-open);
+}
+
+/* Anchored upward morph from bottom-right pill */
+.ymd-queue-drawer {
+  --ymd-drag-y: 0px;
+  pointer-events: none;
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(440px, 60vh);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ymd-border);
+  border-radius: 20px;
+  background-color: var(--ymd-bg);
+  box-shadow: var(--ymd-shadow);
+  overflow: hidden;
+  transform-origin: bottom right;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(12px + var(--ymd-drag-y))) scale(0.94);
+  transition:
+    opacity 220ms var(--ymd-ease-close),
+    transform 290ms var(--ymd-ease-close),
+    visibility 0s linear 290ms;
+}
+
+.ymd-queue-dock.is-open .ymd-queue-drawer {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(var(--ymd-drag-y)) scale(1);
+  transition:
+    opacity 240ms var(--ymd-ease-open),
+    transform 360ms var(--ymd-ease-open),
+    visibility 0s linear 0s;
+}
+
+.ymd-queue-drawer.is-dragging {
+  transition: none !important;
+}
+
+.ymd-queue-handle {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 2px;
+  touch-action: none;
+}
+
+.ymd-queue-handle span {
+  width: 32px;
+  height: 3px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.ymd-queue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px 10px 14px;
+  border-bottom: 1px solid var(--ymd-border);
+  touch-action: none;
+}
+
+.ymd-queue-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ymd-queue-meta {
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ymd-text-dim);
+}
+
+.ymd-queue-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ymd-qbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ymd-text-dim);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.ymd-qbtn:hover {
+  background-color: var(--ymd-elevated);
+  color: var(--ymd-text);
+}
+
+.ymd-qbtn[hidden] {
+  display: none !important;
+}
+
+.ymd-qbtn-icon {
+  width: 28px;
+  padding: 0;
+}
+
+.ymd-queue-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+}
+
+.ymd-queue-empty {
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ymd-text-dim);
+}
+
+.ymd-qitem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: background-color 120ms ease;
+}
+
+.ymd-qitem:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.ymd-qitem-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ymd-qitem-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ymd-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ymd-qitem-sub {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--ymd-text-dim);
+}
+
+.ymd-qitem-sub > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ymd-qitem-status {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ymd-qitem.is-done .ymd-qitem-status {
+  color: var(--ymd-ok);
+}
+
+.ymd-qitem.is-error .ymd-qitem-status {
+  color: var(--ymd-danger);
+}
+
+.ymd-qitem-bar {
+  margin-top: 5px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.ymd-qitem-bar > span {
+  display: block;
+  height: 100%;
+  background-color: var(--ymd-accent);
+  transition: width 180ms ease;
+}
+
+.ymd-qitem.is-done .ymd-qitem-bar > span {
+  background-color: var(--ymd-ok);
+}
+
+.ymd-qitem.is-error .ymd-qitem-bar > span,
+.ymd-qitem.is-cancelled .ymd-qitem-bar > span {
+  background-color: var(--ymd-danger);
+}
+
+.ymd-qitem-action {
+  width: 28px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.ymd-qitem-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ymd-text-dim);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ymd-qitem-btn:hover {
+  background-color: var(--ymd-elevated);
+  color: var(--ymd-text);
+}
+
+/* --- Non-blocking Toasts --- */
+
+.ymd-toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 146px;
+  z-index: 2147483001;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.ymd-toast {
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--ymd-border);
+  background-color: var(--ymd-surface);
+  color: var(--ymd-text);
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: var(--ymd-shadow);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 200ms ease, transform 240ms var(--ymd-ease-open);
+}
+
+.ymd-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ymd-toast--success {
+  border-color: rgba(48, 164, 108, 0.45);
+}
+
+.ymd-toast--error {
+  border-color: rgba(229, 72, 77, 0.55);
+}
+
+.ymd-toast--warn {
+  border-color: rgba(255, 219, 0, 0.45);
+}
+
+.ymd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .ymd-queue-dock {
+    right: 12px;
+    bottom: 84px;
+  }
+
+  .ymd-toast-stack {
+    right: 12px;
+    bottom: 136px;
+  }
+
+  .ymd-qbtn {
+    height: 34px;
+  }
+
+  .ymd-qitem-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Reduced motion: swap state immediately without travel, bounce, or spin */
+@media (prefers-reduced-motion: reduce) {
+  .__ymd_download,
+  .__ymd_export,
+  .ymd-queue-pill,
+  .ymd-queue-pill-bar > span,
+  .ymd-queue-drawer,
+  .ymd-qitem-bar > span,
+  .ymd-toast,
+  .__ymd_download svg.ymd-ring .ymd-progress,
+  .__ymd_download._downloading svg .ymd-progress {
+    transition: none !important;
+  }
+
+  .__ymd_download:hover,
+  .__ymd_download:active,
+  .__ymd_export:hover,
+  .__ymd_export:active,
+  .ymd-queue-pill:active {
+    transform: none !important;
+  }
+
+  .ymd-queue-drawer {
+    transform: none !important;
+  }
+
+  .animate-spin,
+  .ymd-ring.is-spinning,
+  .__ymd_download._done,
+  .__ymd_download._error {
+    animation: none !important;
+  }
+}

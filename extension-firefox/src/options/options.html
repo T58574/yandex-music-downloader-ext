@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Настройки — Yandex Music Downloader</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <img src="../icons/48.png" alt="YMD" class="brand-icon" width="40" height="40" />
+        <div class="header-text">
+          <h1>Yandex Music Downloader</h1>
+          <p class="subtitle">Параметры качества, очереди загрузок и структуры библиотеки</p>
+        </div>
+        <span class="version-badge" id="versionBadge">v1.0.0</span>
+      </header>
+
+      <main class="sections">
+        <section class="section">
+          <h2 class="section-title">Аудио и обложки</h2>
+
+          <div class="row">
+            <div class="row-info">
+              <label for="audioFormat" class="row-name">Формат аудио</label>
+              <span class="row-desc">MP3 для совместимости, M4A (AAC) или FLAC без потерь</span>
+            </div>
+            <select id="audioFormat" class="control-select">
+              <option value="mp3">MP3</option>
+              <option value="m4a">M4A (AAC)</option>
+              <option value="flac">FLAC (Lossless)</option>
+            </select>
+          </div>
+
+          <div class="row" id="fallbackRow" hidden>
+            <div class="row-info">
+              <label for="fallbackFormat" class="row-name">Запасной формат без FLAC</label>
+              <span class="row-desc">Используется, если трек недоступен в Lossless</span>
+            </div>
+            <select id="fallbackFormat" class="control-select">
+              <option value="mp3">MP3</option>
+              <option value="m4a">M4A (AAC)</option>
+            </select>
+          </div>
+
+          <div class="row" id="bitrateRow">
+            <div class="row-info">
+              <label for="bitrateQuality" class="row-name">Битрейт</label>
+              <span class="row-desc">Качество потока для MP3 и M4A</span>
+            </div>
+            <select id="bitrateQuality" class="control-select">
+              <option value="lq" id="bitrateLq" hidden disabled>LQ (64 kbps)</option>
+              <option value="nq" id="bitrateNq">NQ (192 kbps)</option>
+              <option value="hq" id="bitrateHq">HQ (320 kbps)</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <label for="coverSize" class="row-name">Размер встроенной обложки</label>
+              <span class="row-desc">Разрешение изображения внутри аудиофайла</span>
+            </div>
+            <select id="coverSize" class="control-select">
+              <option value="400x400">400×400</option>
+              <option value="600x600">600×600</option>
+              <option value="800x800">800×800</option>
+              <option value="1000x1000">1000×1000</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Очередь и скорость</h2>
+
+          <div class="row">
+            <div class="row-info">
+              <label for="multithread" class="row-name">Параллельная загрузка</label>
+              <span class="row-desc">Если выключено, треки скачиваются строго по одному</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="multithread" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="row" id="concurrencyRow">
+            <div class="row-info">
+              <label for="maxConcurrent" class="row-name">Потоков одновременно</label>
+              <span class="row-desc">Сколько треков качать параллельно в очереди</span>
+            </div>
+            <select id="maxConcurrent" class="control-select">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <label for="queueDelayMs" class="row-name">Пауза между стартами</label>
+              <span class="row-desc">Задержка перед запуском следующего трека (снижает риск HTTP 429)</span>
+            </div>
+            <select id="queueDelayMs" class="control-select">
+              <option value="0">Без задержки</option>
+              <option value="250">250 мс</option>
+              <option value="400">400 мс</option>
+              <option value="800">800 мс</option>
+              <option value="1500">1.5 сек</option>
+              <option value="3000">3 сек</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <label for="skipDownloaded" class="row-name">Пропускать уже скачанные</label>
+              <span class="row-desc">При массовом скачивании альбома, плейлиста или артиста пропускать треки из истории</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="skipDownloaded" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Теги и файлы</h2>
+
+          <div class="row">
+            <div class="row-info">
+              <label for="tags" class="row-name">Записывать метатеги</label>
+              <span class="row-desc">Исполнитель, альбом, год, жанр, номер трека, лейбл и обложка</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="tags" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <label for="lyrics" class="row-name">Вшивать текст песни в теги</label>
+              <span class="row-desc">Поддерживаются синхронные тексты (SYLT / LYRICS) и обычный текст</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="lyrics" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <label for="saveLyricsFile" class="row-name">Сохранять текст отдельным файлом</label>
+              <span class="row-desc">Создаёт .lrc или .txt рядом с аудиофайлом</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="saveLyricsFile" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <label for="position" class="row-name">Нумерация треков в имени файла</label>
+              <span class="row-desc">Добавляет индекс при скачивании альбомов и плейлистов</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="position" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <label for="unicodeFilenames" class="row-name">Unicode-аналоги спецсимволов</label>
+              <span class="row-desc">Заменяет ? : " &lt; &gt; / \ | * на похожие символы вместо «_»</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="unicodeFilenames" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Структура папок</h2>
+
+          <div class="row">
+            <div class="row-info">
+              <label for="userFolder" class="row-name">Раскладывать по папкам</label>
+              <span class="row-desc">Создаёт подпапки tracks, albums и playlists внутри «Загрузки»</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="userFolder" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="subpanel" id="folderPanel" hidden>
+            <div class="row">
+              <div class="row-info">
+                <label for="folderName" class="row-name">Корневая папка</label>
+                <span class="row-desc">Поддерживаются буквы (включая ё), цифры, пробелы, «-» и «_»</span>
+              </div>
+              <input
+                type="text"
+                id="folderName"
+                class="control-input"
+                placeholder="YMD"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="row">
+              <div class="row-info">
+                <label for="saveCoverFile" class="row-name">Сохранять обложку в папку альбома</label>
+                <span class="row-desc">Записывает один файл cover.jpg рядом с треками</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="saveCoverFile" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="row" id="coverFileResolutionRow" hidden>
+              <div class="row-info">
+                <label for="coverFileSize" class="row-name">Разрешение файла обложки</label>
+                <span class="row-desc">Размер отдельного изображения в папке альбома</span>
+              </div>
+              <select id="coverFileSize" class="control-select">
+                <option value="400x400">400×400</option>
+                <option value="600x600">600×600</option>
+                <option value="800x800">800×800</option>
+                <option value="1000x1000">1000×1000</option>
+              </select>
+            </div>
+
+            <pre class="schema" id="folderSchema" aria-label="Предпросмотр структуры папок"></pre>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title">История скачанных треков</h2>
+            <span class="history-count" id="historyCount">0</span>
+          </div>
+
+          <div class="history-toolbar">
+            <input
+              type="search"
+              id="historySearch"
+              class="control-input history-search"
+              placeholder="Поиск по треку или артисту…"
+              autocomplete="off"
+            />
+            <button type="button" class="btn-inline" id="historyExport">Экспорт TXT</button>
+            <button type="button" class="btn-inline btn-inline--danger" id="historyClear">Очистить</button>
+          </div>
+
+          <div class="history-list" id="historyList">
+            <div class="history-empty">История пока пуста.</div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Диагностика</h2>
+
+          <div class="row">
+            <div class="row-info">
+              <label for="logLevel" class="row-name">Уровень логов</label>
+              <span class="row-desc">Вывод сообщений YMD в консоль браузера</span>
+            </div>
+            <select id="logLevel" class="control-select">
+              <option value="off">Выключены</option>
+              <option value="error">Только ошибки</option>
+              <option value="warn">Ошибки и предупреждения</option>
+              <option value="info">Информационные</option>
+              <option value="debug">Подробные (debug)</option>
+            </select>
+          </div>
+        </section>
+      </main>
+
+      <div class="saved-indicator" id="savedIndicator" aria-live="polite">Сохранено</div>
+    </div>
+
+    <script src="./options.js"></script>
+  </body>
+</html>

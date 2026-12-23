@@ -1,0 +1,74 @@
+{
+  "manifest_version": 2,
+  "name": "Yandex Music Downloader",
+  "short_name": "YMD",
+  "version": "1.0.0",
+  "description": "Неофициальное расширение для скачивания треков из Яндекс.Музыки с очередью загрузок, историей и тегами.",
+  "homepage_url": "https://github.com/T58574/yndxmusic-dw",
+  "permissions": [
+    "storage",
+    "downloads",
+    "*://api.music.yandex.ru/*",
+    "*://api.music.yandex.by/*",
+    "*://api.music.yandex.kz/*",
+    "*://api.music.yandex.uz/*",
+    "*://api.music.yandex.com/*",
+    "*://*.strm.yandex.net/*"
+  ],
+  "icons": {
+    "16": "src/icons/16.png",
+    "32": "src/icons/32.png",
+    "48": "src/icons/48.png",
+    "96": "src/icons/96.png",
+    "128": "src/icons/128.png"
+  },
+  "browser_action": {
+    "default_title": "Yandex Music Downloader",
+    "default_icon": {
+      "16": "src/icons/16.png",
+      "32": "src/icons/32.png",
+      "48": "src/icons/48.png",
+      "96": "src/icons/96.png",
+      "128": "src/icons/128.png"
+    }
+  },
+  "options_page": "src/options/options.html",
+  "background": {
+    "scripts": ["src/sw.js"],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "all_frames": false,
+      "css": ["src/content.css"],
+      "js": [
+        "src/tag.js",
+        "src/shared.js",
+        "src/media.js",
+        "src/queue.js",
+        "src/content.js"
+      ],
+      "matches": [
+        "*://music.yandex.ru/*",
+        "*://music.yandex.by/*",
+        "*://music.yandex.kz/*",
+        "*://music.yandex.uz/*",
+        "*://music.yandex.com/*"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": ["src/page-script.js"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yndxmusic-dw@t58574.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}
